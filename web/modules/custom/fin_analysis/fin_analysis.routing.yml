@@ -1,0 +1,163 @@
+fin_analysis.dashboard:
+  path: '/finance'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\FinanceController::dashboard'
+    _title: '財務分析ダッシュボード'
+  requirements:
+    _permission: 'access financial analysis'
+
+fin_analysis.upload:
+  path: '/finance/upload'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\UploadForm'
+    _title: '財務諸表を取り込む'
+  requirements:
+    _permission: 'manage financial data'
+
+fin_analysis.compare:
+  path: '/finance/compare'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\CompareForm'
+    _title: '財務諸表の比較'
+  requirements:
+    _permission: 'access financial analysis'
+
+fin_analysis.statement:
+  path: '/finance/statement/{fin_statement}'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\FinanceController::statement'
+    _title: '分析結果'
+  requirements:
+    _permission: 'access financial analysis'
+  options:
+    parameters:
+      fin_statement:
+        type: 'entity:fin_statement'
+
+fin_analysis.statement_delete:
+  path: '/finance/statement/{fin_statement}/delete'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\FinStatementDeleteForm'
+    _title: '財務諸表を削除'
+  requirements:
+    _permission: 'manage financial data'
+  options:
+    parameters:
+      fin_statement:
+        type: 'entity:fin_statement'
+
+fin_analysis.statement_edit:
+  path: '/finance/statement/{fin_statement}/edit'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\FinStatementEditForm'
+    _title: '財務諸表を編集'
+  requirements:
+    _permission: 'manage financial data'
+  options:
+    parameters:
+      fin_statement:
+        type: 'entity:fin_statement'
+
+fin_analysis.statement_csv:
+  path: '/finance/statement/{fin_statement}/csv'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\FinanceController::statementCsv'
+    _title: 'CSV出力'
+  requirements:
+    _permission: 'access financial analysis'
+  options:
+    parameters:
+      fin_statement:
+        type: 'entity:fin_statement'
+
+fin_analysis.compare_csv:
+  path: '/finance/compare/csv'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\FinanceController::compareCsv'
+    _title: 'CSV出力'
+  requirements:
+    _permission: 'access financial analysis'
+
+fin_analysis.statement_pdf:
+  path: '/finance/statement/{fin_statement}/pdf'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\FinanceController::statementPdf'
+    _title: 'PDF出力'
+  requirements:
+    _permission: 'access financial analysis'
+  options:
+    parameters:
+      fin_statement:
+        type: 'entity:fin_statement'
+
+fin_analysis.compare_pdf:
+  path: '/finance/compare/pdf'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\FinanceController::comparePdf'
+    _title: 'PDF出力'
+  requirements:
+    _permission: 'access financial analysis'
+
+fin_analysis.companies:
+  path: '/finance/companies'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\CompanyController::list'
+    _title: '会社の管理'
+  requirements:
+    _permission: 'access financial analysis'
+
+fin_analysis.company_add:
+  path: '/finance/company/add'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\CompanyForm'
+    _title: '会社を追加'
+  requirements:
+    _permission: 'manage financial data'
+
+fin_analysis.company_edit:
+  path: '/finance/company/{fin_company}/edit'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\CompanyForm'
+    _title: '会社を編集'
+  requirements:
+    _permission: 'manage financial data'
+  options:
+    parameters:
+      fin_company:
+        type: 'entity:fin_company'
+
+fin_analysis.company_delete:
+  path: '/finance/company/{fin_company}/delete'
+  defaults:
+    _form: '\Drupal\fin_analysis\Form\CompanyDeleteForm'
+    _title: '会社を削除'
+  requirements:
+    _permission: 'manage financial data'
+  options:
+    parameters:
+      fin_company:
+        type: 'entity:fin_company'
+
+fin_analysis.company_trend:
+  path: '/finance/company/{fin_company}/trend'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\CompanyController::trend'
+    _title: '推移'
+  requirements:
+    _permission: 'access financial analysis'
+  options:
+    parameters:
+      fin_company:
+        type: 'entity:fin_company'
+
+fin_analysis.company_trend_pdf:
+  path: '/finance/company/{fin_company}/trend/pdf'
+  defaults:
+    _controller: '\Drupal\fin_analysis\Controller\CompanyController::trendPdf'
+    _title: 'PDF出力'
+  requirements:
+    _permission: 'access financial analysis'
+  options:
+    parameters:
+      fin_company:
+        type: 'entity:fin_company'

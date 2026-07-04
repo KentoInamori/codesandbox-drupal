@@ -1,0 +1,7 @@
+'access financial analysis':
+  title: '財務分析にアクセス'
+'manage financial data':
+  title: '財務データの登録・削除'
+'administer financial analysis':
+  title: '財務分析を管理'
+  restrict access: true

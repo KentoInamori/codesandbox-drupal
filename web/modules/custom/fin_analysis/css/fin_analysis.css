@@ -1,0 +1,305 @@
+/* Financial Statement Analysis – styles */
+
+.fin-help {
+  background: #eef5ff;
+  border-left: 4px solid #2f6fed;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  color: #25324d;
+}
+
+.fin-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.fin-empty {
+  color: #6b7280;
+  padding: 2rem;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+}
+
+table.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+table.fin-table th,
+table.fin-table td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+table.fin-table thead th {
+  background: #1f2937;
+  color: #fff;
+  font-weight: 600;
+}
+
+table.fin-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.fin-num,
+.fin-metric-value {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fin-metric-value {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.fin-metric-formula {
+  color: #6b7280;
+  font-size: 0.82rem;
+}
+
+.fin-metric-assess {
+  font-weight: 600;
+  text-align: center !important;
+}
+
+/* 評価による色分け */
+tr.fin-good .fin-metric-assess { color: #15803d; }
+tr.fin-warn .fin-metric-assess { color: #b45309; }
+tr.fin-bad  .fin-metric-assess { color: #b91c1c; }
+
+tr.fin-good { background: #f0fdf4 !important; }
+tr.fin-warn { background: #fffbeb !important; }
+tr.fin-bad  { background: #fef2f2 !important; }
+
+.fin-stmt-title {
+  border-bottom: 3px solid #2f6fed;
+  padding-bottom: 0.4rem;
+}
+
+.fin-ratios .details-wrapper,
+details summary {
+  font-weight: 600;
+}
+
+.fin-log {
+  max-height: 240px;
+  overflow: auto;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.fin-danger,
+a.fin-danger {
+  color: #b91c1c;
+}
+
+.fin-back {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* 会社一覧の操作リンク */
+.fin-ops {
+  display: flex;
+  gap: 1rem;
+}
+
+/* 総合スコア／健全性グレード */
+.fin-score {
+  border: 1px solid #e2e8f0;
+  border-left: 6px solid #94a3b8;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 0.5rem 0 1.25rem;
+  background: #f8fafc;
+}
+.fin-score.fin-grade-A,
+.fin-score.fin-grade-B { border-left-color: #15803d; }
+.fin-score.fin-grade-C { border-left-color: #b45309; }
+.fin-score.fin-grade-D,
+.fin-score.fin-grade-E { border-left-color: #b91c1c; }
+
+.fin-score-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.fin-grade-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 8px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+  background: #64748b;
+}
+.fin-grade-A .fin-grade-badge,
+.fin-grade-B .fin-grade-badge { background: #15803d; }
+.fin-grade-C .fin-grade-badge { background: #b45309; }
+.fin-grade-D .fin-grade-badge,
+.fin-grade-E .fin-grade-badge { background: #b91c1c; }
+
+.fin-score-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+.fin-score-num small { color: #6b7280; font-weight: 400; font-size: 0.9rem; }
+.fin-score-summary { color: #25324d; }
+.fin-score-comments { margin: 0.6rem 0 0; color: #b91c1c; }
+
+/* ダッシュボードの絞り込みフォーム */
+.fin-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.fin-filter .form-item { margin: 0; }
+
+/* トレンドグラフ */
+.fin-charts {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+.fin-charts canvas {
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+
+/* 業界平均の併記 */
+.fin-bench-note {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin: 0.25rem 0 0.5rem;
+}
+td.fin-bench {
+  color: #475569;
+  white-space: nowrap;
+}
+
+/* 表示単位トグル */
+.fin-unit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 1rem;
+  font-size: 0.9rem;
+}
+.fin-unit-label { color: #6b7280; }
+.fin-unit-toggle a {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.fin-unit-toggle a.fin-unit-active {
+  background: #2f6fed;
+  color: #fff;
+  border-color: #2f6fed;
+}
+
+.fin-compare-table thead th:first-child,
+.fin-ratio-table td:first-child {
+  position: sticky;
+  left: 0;
+}
+
+/* 明細科目テーブル */
+tr.fin-section-row td.fin-section-label {
+  background: #e8eef7;
+  font-weight: 700;
+  color: #25324d;
+}
+
+tr.fin-total-row {
+  font-weight: 700;
+  background: #f1f5f9 !important;
+  border-top: 2px solid #94a3b8;
+}
+
+tr.fin-total-row .fin-num {
+  border-top: 2px solid #94a3b8;
+}
+
+/* 明細入力テーブルを画面内に収める */
+table.fin-items-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+table.fin-items-table td {
+  padding: 0.25rem 0.4rem;
+  overflow: hidden;
+}
+
+/* 列幅の配分: 諸表 / セクション / 科目名 / 金額 */
+table.fin-items-table th:nth-child(1),
+table.fin-items-table td:nth-child(1) { width: 15%; }
+table.fin-items-table th:nth-child(2),
+table.fin-items-table td:nth-child(2) { width: 17%; }
+table.fin-items-table th:nth-child(3),
+table.fin-items-table td:nth-child(3) { width: 38%; }
+table.fin-items-table th:nth-child(4),
+table.fin-items-table td:nth-child(4) { width: 30%; }
+
+/* セル内のフォームラッパも幅を詰める（Olivero対策） */
+table.fin-items-table .js-form-item,
+table.fin-items-table .form-item,
+table.fin-items-table .form-element,
+table.fin-items-table .form-element--type-number,
+table.fin-items-table .form-element--type-textfield {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* 入力欄はセル幅いっぱいに（はみ出し防止） */
+table.fin-items-table input,
+table.fin-items-table select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+}
+
+table.fin-items-table input.form-number {
+  text-align: right;
+  /* 数値スピナーで幅が膨らむのを防ぐ */
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+table.fin-items-table input.form-number::-webkit-outer-spin-button,
+table.fin-items-table input.form-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

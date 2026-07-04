@@ -1,0 +1,7 @@
+name: 'Financial Statement Analysis'
+type: module
+description: '財務諸表（PDF/CSV）を取り込み、財務指標を自動計算し、他社比較・年度比較を行います。'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:file

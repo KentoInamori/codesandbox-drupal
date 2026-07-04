@@ -1,0 +1,35 @@
+services:
+  fin_analysis.ratio_calculator:
+    class: Drupal\fin_analysis\RatioCalculator
+
+  fin_analysis.health_score:
+    class: Drupal\fin_analysis\HealthScore
+
+  fin_analysis.industry_benchmark:
+    class: Drupal\fin_analysis\IndustryBenchmark
+    arguments: ['@entity_type.manager', '@fin_analysis.ratio_calculator']
+
+  fin_analysis.trend_data:
+    class: Drupal\fin_analysis\TrendData
+    arguments: ['@entity_type.manager', '@fin_analysis.ratio_calculator']
+
+  fin_analysis.svg_chart:
+    class: Drupal\fin_analysis\SvgChart
+
+  fin_analysis.csv_parser:
+    class: Drupal\fin_analysis\Parser\CsvParser
+
+  fin_analysis.pdf_parser:
+    class: Drupal\fin_analysis\Parser\PdfParser
+    arguments: ['@logger.factory']
+
+  fin_analysis.xbrl_parser:
+    class: Drupal\fin_analysis\Parser\XbrlParser
+
+  fin_analysis.parser_manager:
+    class: Drupal\fin_analysis\Parser\ParserManager
+    arguments: ['@fin_analysis.csv_parser', '@fin_analysis.pdf_parser', '@fin_analysis.xbrl_parser']
+
+  fin_analysis.pdf_report_generator:
+    class: Drupal\fin_analysis\PdfReportGenerator
+    arguments: ['@entity_type.manager', '@fin_analysis.ratio_calculator', '@file_system', '@fin_analysis.health_score', '@fin_analysis.trend_data', '@fin_analysis.svg_chart']

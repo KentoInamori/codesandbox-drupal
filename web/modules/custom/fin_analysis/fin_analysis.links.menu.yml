@@ -1,0 +1,24 @@
+fin_analysis.dashboard:
+  title: '財務分析'
+  description: '財務諸表の分析ダッシュボード'
+  route_name: fin_analysis.dashboard
+  menu_name: main
+  weight: 0
+
+fin_analysis.upload:
+  title: '財務諸表を取り込む'
+  route_name: fin_analysis.upload
+  parent: fin_analysis.dashboard
+  weight: 1
+
+fin_analysis.compare:
+  title: '比較する'
+  route_name: fin_analysis.compare
+  parent: fin_analysis.dashboard
+  weight: 2
+
+fin_analysis.companies:
+  title: '会社の管理'
+  route_name: fin_analysis.companies
+  parent: fin_analysis.dashboard
+  weight: 3

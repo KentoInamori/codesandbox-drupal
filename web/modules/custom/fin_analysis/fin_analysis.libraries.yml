@@ -1,0 +1,13 @@
+styles:
+  version: 1.0.0
+  css:
+    theme:
+      css/fin_analysis.css: {}
+
+charts:
+  version: 1.0.0
+  js:
+    js/vendor/chart.umd.min.js: { minified: true }
+    js/fin_analysis.charts.js: {}
+  dependencies:
+    - core/drupalSettings
