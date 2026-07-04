@@ -271,33 +271,42 @@ class PdfReportGenerator {
    * mPDF 既定の CJK フォント設定にフォールバックして必ず PDF を返す。
    */
   protected function render(string $bodyHtml, string $title): string {
-    $tempDir = $this->fileSystem->getTempDirectory() . '/mpdf';
+    // リクエストごとに書き込み可能な一意の一時ディレクトリを使う。
+    // 共有パス（例 /tmp/mpdf）を他ユーザー（CLI=root 等）が先に作ると
+    // Web サーバー（www-data）が書けず mPDF が失敗するため、衝突を避ける。
+    $tempDir = $this->fileSystem->getTempDirectory() . '/mpdf_' . getmypid() . '_' . uniqid('', TRUE);
     $this->fileSystem->prepareDirectory($tempDir, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS);
 
-    $baseConfig = [
-      'mode' => 'utf-8',
-      'format' => 'A4',
-      'tempDir' => $tempDir,
-      'margin_top' => 14,
-      'margin_bottom' => 14,
-      // 埋め込みフォントが無い場合の日本語フォールバック。
-      'autoScriptToLang' => TRUE,
-      'autoLangToFont' => TRUE,
-    ];
+    try {
+      $baseConfig = [
+        'mode' => 'utf-8',
+        'format' => 'A4',
+        'tempDir' => $tempDir,
+        'margin_top' => 14,
+        'margin_bottom' => 14,
+        // 埋め込みフォントが無い場合の日本語フォールバック。
+        'autoScriptToLang' => TRUE,
+        'autoLangToFont' => TRUE,
+      ];
 
-    // 1) システムの日本語フォントを埋め込んで生成を試みる。
-    $jpConfig = $this->withJapaneseFont($baseConfig);
-    if ($jpConfig !== NULL) {
-      try {
-        return $this->write($jpConfig, $bodyHtml, $title);
+      // 1) システムの日本語フォントを埋め込んで生成を試みる。
+      $jpConfig = $this->withJapaneseFont($baseConfig);
+      if ($jpConfig !== NULL) {
+        try {
+          return $this->write($jpConfig, $bodyHtml, $title);
+        }
+        catch (\Throwable $e) {
+          // フォント埋め込みに失敗 → 既定設定でやり直す。
+        }
       }
-      catch (\Throwable $e) {
-        // フォント埋め込みに失敗 → 既定設定でやり直す。
-      }
+
+      // 2) フォールバック（mPDF 同梱の CJK 設定）。
+      return $this->write($baseConfig, $bodyHtml, $title);
     }
-
-    // 2) フォールバック（mPDF 同梱の CJK 設定）。
-    return $this->write($baseConfig, $bodyHtml, $title);
+    finally {
+      // 生成後に一時ディレクトリを掃除する。
+      $this->fileSystem->deleteRecursive($tempDir);
+    }
   }
 
   /**
